@@ -11,16 +11,7 @@ We introduce MAPLE, a unified framework for characterizing how Knowledge Extract
 | Probability | **PRS** (Improved / Tied / Worsened) | When both arms answer wrongly, does the method still move the gold answer up or down the model's ranking? | 
 | Beyond-sampling | **SGR / DGR** | Are the method's gains ones that temperature sampling would also find (shallow), or ones it would not (deep)? | 
 
-## Quick start
-
-```bash
-conda create -n maple python=3.10 -y
-conda activate maple
-python evaluate.py                # runs on examples/sample_predictions.jsonl
-python evaluate.py --predictions my_predictions.jsonl
-```
-
-## Directory layout
+## 🔗 Directory layout
 
 ```
 maple/
@@ -36,8 +27,9 @@ maple/
     └── sample_predictions.jsonl # results for Llama3-8B-Instruct/Baseline/DeCoRe
 ```
 
-## Predictions format
+## 🧩 Predictions format
 
+**Before you run the evaluation code, you should generate your method's outputs in the below format.**
 Give one JSON object per line, keyed by the benchmark `id`. Each object holds the baseline's outputs and the method's outputs:
 
 ```json
@@ -51,17 +43,23 @@ Give one JSON object per line, keyed by the benchmark `id`. Each object holds th
 | Field | Type | Used by | Description |
 |---|---|---|---|
 | `baseline.prediction` | `str` | all | The baseline's greedy answer. |
-| `method.prediction` | `str` or `list[str]` | all | The method's answer. A list (for example one answer per RECITE passage) is reduced to its most frequent answer. |
-| `baseline.gold_rank` | `int` | PRS | The rank of the gold answer's first token in the baseline's full-vocabulary next-token distribution at the first answer position. |
+| `method.prediction` | `str` or `list[str]` | all | The method's greedy answer. If the method generates multiple outputs, the list (for example one answer per RECITE passage) is reduced to its most frequent answer. |
+| `baseline.gold_rank` | `int` | PRS | The rank of the gold answer's first token in the baseline's full-vocabulary next-token distribution at the first answer position. To get `gold_rank`, tokenize the gold answer and take its first token. Then run the prompt through the model and take the logits at the position where the answer starts.|
 | `method.gold_rank` | `int` or `list[int]` | PRS | The same rank under the method.|
 | `baseline.samples` | `list[str]` | SGR / DGR | The baseline's temperature-sampled answers. They split F_base into D_shallow and D_deep (the example uses T = 0.7 with k = 20 samples, seed 42). |
 | `baseline.samples_b` | `list[str]` | SGR / DGR | A second, independent set of temperature samples at the same temperature with a different seed (the example uses k = 20, seed 0). Its most frequent answer is scored as the **sampling** reference row. |
 
 
-To get `gold_rank`, tokenize the gold answer and take its first token. Then run the prompt through the model and take the logits at the position where the answer starts.
+## 🚀 Quick start
 
+```bash
+conda create -n maple python=3.10 -y
+conda activate maple
+python evaluate.py                # runs on examples/sample_predictions.jsonl
+python evaluate.py --predictions my_predictions.jsonl # runs on your method
+```
 
-## Example results
+## 🔍 Example results
 
 With this file, `evaluate.py` reproduces both the τ0.7 row and the DeCoRe row of the Llama3-8B
 SGR/DGR table:
