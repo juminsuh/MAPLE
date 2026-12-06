@@ -1,4 +1,4 @@
-# 🍁 MAPLE: A Multi-Axis Evaluation Framework for Knowledge Extraction Enhancement in LLMs. 
+# 🍁 MAPLE: A Multi-Axis Parametric Knowledge Extraction Lens for LLM Evaluation
 
 arXiv preprint 2026. 
 [[paper link]](https://arxiv.org/abs/2610.19827)
