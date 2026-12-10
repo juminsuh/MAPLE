@@ -43,11 +43,11 @@ Give one JSON object per line, keyed by the benchmark `id`. Each object holds th
 | Field | Type | Used by | Description |
 |---|---|---|---|
 | `baseline.prediction` | `str` | all | The baseline's greedy answer. |
-| `method.prediction` | `str` or `list[str]` | all | The method's greedy answer. If the method generates multiple outputs, the list (for example one answer per RECITE passage) is reduced to its most frequent answer. |
-| `baseline.gold_rank` | `int` | PRS | The rank of the gold answer's first token in the baseline's full-vocabulary next-token distribution at the first answer position. To get `gold_rank`, tokenize the gold answer and take its first token. Then run the prompt through the model and take the logits at the position where the answer starts.|
+| `method.prediction` | `str` or `list[str]` | all | The method's greedy answer. |
+| `baseline.gold_rank` | `int` | PRS | The rank of the gold answer's first token in the baseline's full-vocabulary next-token distribution at the first answer position. |
 | `method.gold_rank` | `int` or `list[int]` | PRS | The same rank under the method.|
-| `baseline.samples` | `list[str]` | SGR / DGR | The baseline's temperature-sampled answers. They split F_base into D_shallow and D_deep (the example uses T = 0.7 with k = 20 samples, seed 42). |
-| `baseline.samples_b` | `list[str]` | SGR / DGR | A second, independent set of temperature samples at the same temperature with a different seed (the example uses k = 20, seed 0). Its most frequent answer is scored as the **sampling** reference row. |
+| `baseline.samples` | `list[str]` | SGR / DGR | The baseline's temperature-sampled answers. |
+| `baseline.samples_b` | `list[str]` | SGR / DGR | A second, independent set of temperature samples at the same temperature with a different seed (the example uses k = 20, seed 0).|
 
 
 ## 🚀 Quick start
