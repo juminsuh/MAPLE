@@ -47,7 +47,7 @@ Give one JSON object per line, keyed by the benchmark `id`. Each object holds th
 | `baseline.gold_rank` | `int` | PRS | The rank of the gold answer's first token in the baseline's full-vocabulary next-token distribution at the first answer position. |
 | `method.gold_rank` | `int` or `list[int]` | PRS | The same rank under the method.|
 | `baseline.samples` | `list[str]` | SGR / DGR | The baseline's temperature-sampled answers. |
-| `baseline.samples_b` | `list[str]` | SGR / DGR | A second, independent set of temperature samples at the same temperature with a different seed (the example uses k = 20, seed 0).|
+| `baseline.samples_b` | `list[str]` | SGR / DGR | A second, independent set of temperature samples at the same temperature with a different seed.|
 
 
 ## 🚀 Quick start
